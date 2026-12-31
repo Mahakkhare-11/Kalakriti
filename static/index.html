@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KalaKriti — Authentic Indian Handicrafts Marketplace</title>
+  <meta name="description" content="KalaKriti connects local Indian artisans with customers through a quality-checked collection centre before final delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="announce-bar no-print">
+    <div class="container announce-inner">
+      <span>✦ Every craft is Quality &amp; Packaging Checked at our Bhopal Collection Centre</span>
+      <span>Authentic Indian Handcrafts · Insured Doorstep Delivery</span>
+    </div>
+  </div>
+
+  <header class="navbar no-print" id="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#/" aria-label="KalaKriti Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="#AE4837" stroke-width="2" />
+            <circle cx="20" cy="20" r="11" stroke="#D3915E" stroke-width="2" />
+            <circle cx="20" cy="20" r="5" fill="#AE4837" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>KalaKriti</strong>
+          <small>QC-Verified Indian Crafts</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a class="nav-btn" data-route="home" href="#/">Home</a>
+        <a class="nav-btn" data-route="shop" href="#/shop">Shop</a>
+        <a class="nav-btn" data-route="artisans" href="#/artisans">Artisans</a>
+        <a class="nav-btn" data-route="how-it-works" href="#/how-it-works">How It Works</a>
+        <a class="nav-btn" data-route="contact" href="#/contact">Support</a>
+        <a class="nav-btn hidden" id="nav-orders" data-route="orders" href="#/orders">My Orders</a>
+        <a class="nav-btn hidden" id="nav-seller" data-route="seller" href="#/seller/overview">Seller Studio</a>
+        <a class="nav-btn hidden" id="nav-admin" data-route="admin" href="#/admin/overview">Admin Hub</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="icon-btn hidden" id="nav-wishlist" href="#/wishlist" title="Saved Wishlist" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-dot hidden" id="wish-badge">0</span>
+        </a>
+
+        <button class="icon-btn hidden" id="notif-toggle" title="Notifications" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span class="badge-dot hidden" id="notif-badge">0</span>
+        </button>
+
+        <button class="icon-btn" id="cart-toggle" title="Shopping Basket" aria-label="Shopping Basket">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-dot hidden" id="cart-badge">0</span>
+        </button>
+
+        <div id="auth-slot">
+          <button class="btn btn-primary btn-sm" id="open-login-btn">Sign In</button>
+        </div>
+
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Menu">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="notif-popover hidden" id="notif-popover">
+      <div class="notif-header">
+        <strong>Notifications</strong>
+        <button class="link-btn" id="notif-read-all">Mark all read</button>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <footer class="footer no-print">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 40 40" width="38" height="38" fill="none">
+            <circle cx="20" cy="20" r="17" stroke="#AE4837" stroke-width="2" />
+            <circle cx="20" cy="20" r="11" stroke="#D3915E" stroke-width="2" />
+            <circle cx="20" cy="20" r="5" fill="#FCF6EB" />
+          </svg>
+          <div>
+            <h3>KalaKriti</h3>
+            <p>Online Marketplace for Traditional Indian Art &amp; Handicrafts</p>
+          </div>
+        </div>
+        <p class="footer-note">
+          Every product first reaches our Bhopal Collection Centre for 4-point quality
+          and protective packaging inspection before final delivery.
+        </p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" id="newsletter-email" required placeholder="Get festive artisan drops..." />
+          <button class="btn btn-primary btn-sm" type="submit">Subscribe</button>
+        </form>
+      </div>
+
+      <div>
+        <h4>Shop &amp; Explore</h4>
+        <ul>
+          <li><a class="footer-link" href="#/shop">All Handicrafts</a></li>
+          <li><a class="footer-link" href="#/artisans">Verified Artisans</a></li>
+          <li><a class="footer-link" href="#/how-it-works">10-Step Workflow</a></li>
+          <li><a class="footer-link" href="#/contact">Hub Support &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Business Model</h4>
+        <ul>
+          <li>10% Standard Commission (7% Pro)</li>
+          <li>₹49 Order Handling &amp; QC Charge</li>
+          <li>₹199 Featured Product Promotion</li>
+          <li>₹499/mo Premium Artisan Membership</li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Project Credits</h4>
+        <p class="footer-credit">
+          MCA Synopsis Project (July–Dec 2026–27)<br />
+          <strong>Mahak Khare</strong> · 0111CA251014<br />
+          Guide: Prof. Rohit Khare (HOD-MCA)<br />
+          Technocrats Institute of Technology, RGPV Bhopal
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 KalaKriti — Celebrating authentic Indian craftsmanship.</span>
+      <span>Collection Centre: MP Nagar Zone II, Bhopal (M.P.) · +91 755 240 1014</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div class="drawer-backdrop hidden no-print" id="cart-backdrop"></div>
+  <aside class="cart-drawer hidden no-print" id="cart-drawer" aria-label="Shopping Basket">
+    <div class="drawer-head">
+      <h3>Your Craft Basket</h3>
+      <button class="icon-btn" id="cart-close" aria-label="Close Cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- Generic Modal Container -->
+  <div class="modal-backdrop hidden no-print" id="modal-backdrop">
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-stack no-print" id="toast-stack"></div>
+
+  <script src="/static/js/app.js"></script>
+  <script src="/static/js/pages.js"></script>
+  <script src="/static/js/dashboards.js"></script>
+</body>
+</html>
